@@ -14,6 +14,10 @@
         'base/base.gyp:rtc_base',
         'base/base_tests.gyp:rtc_base_tests_utils',
         'base/base_tests.gyp:rtc_base_tests',
+        'libjingle/xmllite/xmllite.gyp:rtc_xmllite',
+        'rtc_sound_tests',
+        'rtc_xmllite_unittest',
+        'sound/sound.gyp:rtc_sound',
         '<(DEPTH)/testing/gtest.gyp:gtest',
       ],
     },
@@ -155,6 +159,20 @@
     }],
     ['test_isolation_mode != "noop"', {
       'targets': [
+        {
+          'target_name': 'rtc_unittests_run',
+          'type': 'none',
+          'dependencies': [
+            'rtc_unittests',
+          ],
+          'includes': [
+            'build/isolate.gypi',
+            'rtc_unittests.isolate',
+          ],
+          'sources': [
+            'rtc_unittests.isolate',
+          ],
+        },
         {
           'target_name': 'video_engine_tests_run',
           'type': 'none',

@@ -45,7 +45,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
     if (normTmp > 10) {
       den = priorLocSnr[i] << (normTmp - 11);  // Q(normTmp)
     } else {
-      den = WEBRTC_SPL_RSHIFT_U32(priorLocSnr[i], 11 - normTmp); // Q(normTmp)
+      den = priorLocSnr[i] >> (11 - normTmp);  // Q(normTmp)
     }
     if (den > 0) {
       besselTmpFX32 -= num / den;  // Q11
@@ -58,8 +58,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
     // Here, LRT_TAVG = 0.5
     zeros = WebRtcSpl_NormU32(priorLocSnr[i]);
     frac32 = (int32_t)(((priorLocSnr[i] << zeros) & 0x7FFFFFFF) >> 19);
-    tmp32 = WEBRTC_SPL_MUL(frac32, frac32);
-    tmp32 = WEBRTC_SPL_RSHIFT_W32(WEBRTC_SPL_MUL(tmp32, -43), 19);
+    tmp32 = (frac32 * frac32 * -43) >> 19;
     tmp32 += WEBRTC_SPL_MUL_16_16_RSFT((int16_t)frac32, 5412, 12);
     frac32 = tmp32 + 37;
     // tmp32 = log2(priorLocSnr[i])
@@ -128,7 +127,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
     // FLOAT code
     // indicator1 = 0.5 * (tanh(sgnMap * widthPrior *
     //                          (threshPrior1 - tmpFloat1)) + 1.0);
-    tableIndex = (int16_t)WEBRTC_SPL_RSHIFT_U32(tmpU32no1, 14);
+    tableIndex = (int16_t)(tmpU32no1 >> 14);
     if (tableIndex < 16) {
       tmp16no2 = kIndicatorTable[tableIndex];
       tmp16no1 = kIndicatorTable[tableIndex + 1] - kIndicatorTable[tableIndex];
@@ -151,8 +150,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
                                WebRtcSpl_NormU32(inst->featureSpecDiff));
       assert(normTmp >= 0);
       tmpU32no1 = inst->featureSpecDiff << normTmp;  // Q(normTmp-2*stages)
-      tmpU32no2 = WEBRTC_SPL_RSHIFT_U32(inst->timeAvgMagnEnergy,
-                                        20 - inst->stages - normTmp);
+      tmpU32no2 = inst->timeAvgMagnEnergy >> (20 - inst->stages - normTmp);
       if (tmpU32no2 > 0) {
         // Q(20 - inst->stages)
         tmpU32no1 /= tmpU32no2;
@@ -171,12 +169,12 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
       //widthPrior = widthPrior * 2.0;
       nShifts--;
     }
-    tmpU32no1 = WEBRTC_SPL_RSHIFT_U32(tmpU32no2, nShifts);
+    tmpU32no1 = tmpU32no2 >> nShifts;
     // compute indicator function: sigmoid map
     /* FLOAT code
      indicator2 = 0.5 * (tanh(widthPrior * (tmpFloat1 - threshPrior2)) + 1.0);
      */
-    tableIndex = (int16_t)WEBRTC_SPL_RSHIFT_U32(tmpU32no1, 14);
+    tableIndex = (int16_t)(tmpU32no1 >> 14);
     if (tableIndex < 16) {
       tmp16no2 = kIndicatorTable[tableIndex];
       tmp16no1 = kIndicatorTable[tableIndex + 1] - kIndicatorTable[tableIndex];
@@ -222,9 +220,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
       // nonSpeechProbFinal[i] = inst->priorNonSpeechProb /
       //                         (inst->priorNonSpeechProb + invLrt);
       if (inst->logLrtTimeAvgW32[i] < 65300) {
-        tmp32no1 = WEBRTC_SPL_RSHIFT_W32(WEBRTC_SPL_MUL(
-                                           inst->logLrtTimeAvgW32[i], 23637),
-                                         14); // Q12
+        tmp32no1 = (inst->logLrtTimeAvgW32[i] * 23637) >> 14;  // Q12
         intPart = (int16_t)WEBRTC_SPL_RSHIFT_W32(tmp32no1, 12);
         if (intPart < -8) {
           intPart = -8;
@@ -234,8 +230,8 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
         // Quadratic approximation of 2^frac
         tmp32no2 = WEBRTC_SPL_RSHIFT_W32(frac * frac * 44, 19); // Q12
         tmp32no2 += WEBRTC_SPL_MUL_16_16_RSFT(frac, 84, 7); // Q12
-        invLrtFX = WEBRTC_SPL_LSHIFT_W32(1, 8 + intPart)
-                   + WEBRTC_SPL_SHIFT_W32(tmp32no2, intPart - 4); // Q8
+        invLrtFX = (1 << (8 + intPart)) +
+            WEBRTC_SPL_SHIFT_W32(tmp32no2, intPart - 4); // Q8
 
         normTmp = WebRtcSpl_NormW32(invLrtFX);
         normTmp2 = WebRtcSpl_NormW16((16384 - inst->priorNonSpeechProb));
@@ -253,8 +249,7 @@ void WebRtcNsx_SpeechNoiseProb(NsxInst_t* inst,
             invLrtFX = WEBRTC_SPL_RSHIFT_W32(tmp32no1, 8); // Q14
           }
 
-          tmp32no1 = WEBRTC_SPL_LSHIFT_W32((int32_t)inst->priorNonSpeechProb,
-                                           8); // Q22
+          tmp32no1 = (int32_t)inst->priorNonSpeechProb << 8;  // Q22
 
           nonSpeechProbFinal[i] = tmp32no1 /
               (inst->priorNonSpeechProb + invLrtFX);  // Q8

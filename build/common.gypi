@@ -108,7 +108,7 @@
 
     # Define MIPS architecture variant, MIPS DSP variant and MIPS FPU
     # This may be subject to change in accordance to Chromium's MIPS flags
-    'mips_arch_variant%': 'mips32r1',
+    'mips_arch_variant%': 'r1',
     'mips_dsp_rev%': 0,
     'mips_fpu%' : 1,
     'enable_android_opensl%': 1,
@@ -204,6 +204,16 @@
       }, {
         'conditions': [
           ['os_posix==1', {
+	    'configurations': {
+              'Debug_Base': {
+                'defines': [
+                  # Chromium's build/common.gypi defines this for all posix
+                  # _except_ for ios & mac.  We want it there as well, e.g.
+                  # because ASSERT and friends trigger off of it.
+                  '_DEBUG',
+                ],
+              },
+            },
             'conditions': [
               # -Wextra is currently disabled in Chromium's common.gypi. Enable
               # for targets that can handle it. For Android/arm64 right now
@@ -269,7 +279,7 @@
               '-msoft-float',
             ],
           }],
-          ['mips_arch_variant=="mips32r2"', {
+          ['mips_arch_variant=="r2"', {
             'defines': [
               'MIPS32_R2_LE',
             ],

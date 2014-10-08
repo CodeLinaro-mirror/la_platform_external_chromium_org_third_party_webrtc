@@ -24,6 +24,7 @@ GYP_COPIED_SOURCE_ORIGIN_DIRS :=
 
 LOCAL_SRC_FILES := \
 	third_party/webrtc/common_audio/audio_util.cc \
+	third_party/webrtc/common_audio/blocker.cc \
 	third_party/webrtc/common_audio/fir_filter.cc \
 	third_party/webrtc/common_audio/resampler/push_resampler.cc \
 	third_party/webrtc/common_audio/resampler/push_sinc_resampler.cc \
@@ -66,6 +67,9 @@ LOCAL_SRC_FILES := \
 	third_party/webrtc/common_audio/vad/vad_sp.c \
 	third_party/webrtc/common_audio/wav_header.cc \
 	third_party/webrtc/common_audio/wav_writer.cc \
+	third_party/webrtc/common_audio/window_generator.cc \
+	third_party/webrtc/common_audio/lapped_transform.cc \
+	third_party/webrtc/common_audio/real_fourier.cc \
 	third_party/webrtc/common_audio/signal_processing/complex_bit_reverse_mips.c \
 	third_party/webrtc/common_audio/signal_processing/complex_fft_mips.c \
 	third_party/webrtc/common_audio/signal_processing/cross_correlation_mips.c \
@@ -167,6 +171,7 @@ LOCAL_C_INCLUDES_Debug := \
 	$(LOCAL_PATH)/third_party/webrtc/common_audio/resampler/include \
 	$(LOCAL_PATH)/third_party/webrtc/common_audio/signal_processing/include \
 	$(LOCAL_PATH)/third_party/webrtc/system_wrappers/interface \
+	$(LOCAL_PATH)/third_party/openmax_dl \
 	$(PWD)/frameworks/wilhelm/include \
 	$(PWD)/bionic \
 	$(PWD)/external/stlport/stlport
@@ -278,6 +283,7 @@ LOCAL_C_INCLUDES_Release := \
 	$(LOCAL_PATH)/third_party/webrtc/common_audio/resampler/include \
 	$(LOCAL_PATH)/third_party/webrtc/common_audio/signal_processing/include \
 	$(LOCAL_PATH)/third_party/webrtc/system_wrappers/interface \
+	$(LOCAL_PATH)/third_party/openmax_dl \
 	$(PWD)/frameworks/wilhelm/include \
 	$(PWD)/bionic \
 	$(PWD)/external/stlport/stlport

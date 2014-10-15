@@ -572,12 +572,14 @@ int main(int argc, char* argv[])
           if (stream_len>0) {
             if (testCE == 1) {
               err = WebRtcIsacfix_ReadBwIndex(
-                  (int16_t*)streamdata, stream_len, &bwe);
+                  reinterpret_cast<const uint8_t*>(streamdata),
+                  stream_len,
+                  &bwe);
               stream_len = WebRtcIsacfix_GetNewBitStream(
                   ISAC_main_inst,
                   bwe,
                   scale,
-                  (int16_t*)streamdata);
+                  reinterpret_cast<uint8_t*>(streamdata));
             } else if (testCE == 2) {
               /* transcode function not supported */
             } else if (testCE == 3) {
@@ -698,12 +700,13 @@ int main(int argc, char* argv[])
       }
 
       if (testNum != 9) {
-        err = WebRtcIsacfix_UpdateBwEstimate(ISAC_main_inst,
-                                             streamdata,
-                                             stream_len,
-                                             BN_data.rtp_number,
-                                             BN_data.send_time,
-                                             BN_data.arrival_time);
+        err = WebRtcIsacfix_UpdateBwEstimate(
+            ISAC_main_inst,
+            reinterpret_cast<const uint8_t*>(streamdata),
+            stream_len,
+            BN_data.rtp_number,
+            BN_data.send_time,
+            BN_data.arrival_time);
 
         if (err < 0) {
           /* exit if returned with error */
@@ -742,9 +745,13 @@ int main(int argc, char* argv[])
           short FL;
           /* Call getFramelen, only used here for function test */
           err = WebRtcIsacfix_ReadFrameLen(
-              (int16_t*)streamdata, stream_len, &FL);
-          declen = WebRtcIsacfix_Decode( ISAC_main_inst, streamdata, stream_len,
-                                         decoded, speechType );
+              reinterpret_cast<const uint8_t*>(streamdata), stream_len, &FL);
+          declen = WebRtcIsacfix_Decode(
+              ISAC_main_inst,
+              reinterpret_cast<const uint8_t*>(streamdata),
+              stream_len,
+              decoded,
+              speechType);
           /* Error check */
           if (err<0 || declen<0 || FL!=declen) {
             errtype=WebRtcIsacfix_GetErrorCode(ISAC_main_inst);

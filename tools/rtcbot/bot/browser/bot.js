@@ -25,10 +25,10 @@ function getUserMedia(constraints, onSuccessCallback, onFailCallback){
   }
 }
 
-function createPeerConnection(doneCallback, failCallback) {
+function createPeerConnection(config, doneCallback, failCallback) {
   console.log("Creating peer connection");
   var obj = {};
-  var pc = new webkitRTCPeerConnection(null);
+  var pc = new webkitRTCPeerConnection(config);
 
   expose(obj, pc, "close");
   expose(obj, pc, "createOffer");

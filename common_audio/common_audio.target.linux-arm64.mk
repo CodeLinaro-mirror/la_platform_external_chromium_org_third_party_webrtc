@@ -61,7 +61,6 @@ LOCAL_SRC_FILES := \
 	third_party/webrtc/common_audio/signal_processing/spl_init.c \
 	third_party/webrtc/common_audio/signal_processing/spl_sqrt.c \
 	third_party/webrtc/common_audio/signal_processing/spl_sqrt_floor.c \
-	third_party/webrtc/common_audio/signal_processing/spl_version.c \
 	third_party/webrtc/common_audio/signal_processing/splitting_filter.c \
 	third_party/webrtc/common_audio/signal_processing/sqrt_of_one_minus_x_squared.c \
 	third_party/webrtc/common_audio/signal_processing/vector_scaling_operations.c \

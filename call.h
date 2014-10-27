@@ -39,16 +39,16 @@ class PacketReceiver {
 };
 
 // Callback interface for reporting when a system overuse is detected.
-// The detection is based on the jitter of incoming captured frames.
-class OveruseCallback {
+class LoadObserver {
  public:
-  // Called as soon as an overuse is detected.
-  virtual void OnOveruse() = 0;
-  // Called periodically when the system is not overused any longer.
-  virtual void OnNormalUse() = 0;
+  enum Load { kOveruse, kUnderuse };
+
+  // Triggered when overuse is detected or when we believe the system can take
+  // more load.
+  virtual void OnLoadUpdate(Load load) = 0;
 
  protected:
-  virtual ~OveruseCallback() {}
+  virtual ~LoadObserver() {}
 };
 
 // A Call instance can contain several send and/or receive streams. All streams
@@ -66,7 +66,9 @@ class Call {
           send_transport(send_transport),
           voice_engine(NULL),
           overuse_callback(NULL),
-          start_bitrate_bps(-1) {}
+          stream_start_bitrate_bps(kDefaultStartBitrateBps) {}
+
+    static const int kDefaultStartBitrateBps;
 
     webrtc::Config* webrtc_config;
 
@@ -77,12 +79,13 @@ class Call {
 
     // Callback for overuse and normal usage based on the jitter of incoming
     // captured frames. 'NULL' disables the callback.
-    OveruseCallback* overuse_callback;
+    LoadObserver* overuse_callback;
 
-    // Start bitrate used before a valid bitrate estimate is calculated. '-1'
-    // lets the call decide start bitrate.
-    // Note: This currently only affects video.
-    int start_bitrate_bps;
+    // Start bitrate used before a valid bitrate estimate is calculated.
+    // Note: This is currently set only for video and is per-stream rather of
+    // for the entire link.
+    // TODO(pbos): Set start bitrate for entire Call.
+    int stream_start_bitrate_bps;
   };
 
   static Call* Create(const Call::Config& config);

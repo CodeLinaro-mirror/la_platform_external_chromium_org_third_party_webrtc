@@ -18,13 +18,15 @@ GYP_GENERATED_OUTPUTS :=
 # Make sure our deps and generated files are built first.
 LOCAL_ADDITIONAL_DEPENDENCIES := $(GYP_TARGET_DEPENDENCIES) $(GYP_GENERATED_OUTPUTS)
 
+LOCAL_CPP_EXTENSION := .cc
 LOCAL_GENERATED_SOURCES :=
 
 GYP_COPIED_SOURCE_ORIGIN_DIRS :=
 
 LOCAL_SRC_FILES := \
 	third_party/webrtc/modules/audio_coding/codecs/g711/g711_interface.c \
-	third_party/webrtc/modules/audio_coding/codecs/g711/g711.c
+	third_party/webrtc/modules/audio_coding/codecs/g711/g711.c \
+	third_party/webrtc/modules/audio_coding/codecs/g711/audio_encoder_pcm.cc
 
 
 # Flags passed to both C and C++ files.

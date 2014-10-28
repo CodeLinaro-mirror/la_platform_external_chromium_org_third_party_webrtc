@@ -24,6 +24,7 @@ LOCAL_GENERATED_SOURCES :=
 GYP_COPIED_SOURCE_ORIGIN_DIRS :=
 
 LOCAL_SRC_FILES := \
+	third_party/webrtc/common_audio/audio_converter.cc \
 	third_party/webrtc/common_audio/audio_util.cc \
 	third_party/webrtc/common_audio/blocker.cc \
 	third_party/webrtc/common_audio/fir_filter.cc \

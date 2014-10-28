@@ -24,6 +24,7 @@ LOCAL_GENERATED_SOURCES :=
 GYP_COPIED_SOURCE_ORIGIN_DIRS :=
 
 LOCAL_SRC_FILES := \
+	third_party/webrtc/modules/pacing/bitrate_prober.cc \
 	third_party/webrtc/modules/pacing/paced_sender.cc
 
 

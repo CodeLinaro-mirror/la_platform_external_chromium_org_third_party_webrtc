@@ -62,13 +62,14 @@ LOCAL_SRC_FILES := \
 	third_party/webrtc/common_audio/signal_processing/splitting_filter.c \
 	third_party/webrtc/common_audio/signal_processing/sqrt_of_one_minus_x_squared.c \
 	third_party/webrtc/common_audio/signal_processing/vector_scaling_operations.c \
+	third_party/webrtc/common_audio/vad/vad.cc \
 	third_party/webrtc/common_audio/vad/webrtc_vad.c \
 	third_party/webrtc/common_audio/vad/vad_core.c \
 	third_party/webrtc/common_audio/vad/vad_filterbank.c \
 	third_party/webrtc/common_audio/vad/vad_gmm.c \
 	third_party/webrtc/common_audio/vad/vad_sp.c \
 	third_party/webrtc/common_audio/wav_header.cc \
-	third_party/webrtc/common_audio/wav_writer.cc \
+	third_party/webrtc/common_audio/wav_file.cc \
 	third_party/webrtc/common_audio/window_generator.cc \
 	third_party/webrtc/common_audio/lapped_transform.cc \
 	third_party/webrtc/common_audio/real_fourier.cc \

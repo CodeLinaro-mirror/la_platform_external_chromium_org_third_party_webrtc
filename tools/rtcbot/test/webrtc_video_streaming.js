@@ -20,7 +20,7 @@ function testOneWayVideo(test, bot1, bot2) {
     onPeerConnectionCreated);
 
   function createPeerConnection(done) {
-    test.createTurnConfig(onTrunConfig.bind(this), test.fail);
+    test.createTurnConfig(onTurnConfig.bind(this), test.fail);
 
     function onTurnConfig(config) {
       this.createPeerConnection(config, done, test.fail);

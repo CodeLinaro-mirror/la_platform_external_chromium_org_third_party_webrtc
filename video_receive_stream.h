@@ -68,7 +68,7 @@ class VideoReceiveStream {
     int decode_frame_rate;
     int render_frame_rate;
     int avg_delay_ms;
-    uint32_t discarded_packets;
+    int discarded_packets;
     uint32_t ssrc;
     std::string c_name;
   };
@@ -90,7 +90,7 @@ class VideoReceiveStream {
           : remote_ssrc(0),
             local_ssrc(0),
             rtcp_mode(newapi::kRtcpReducedSize),
-            remb(false) {}
+            remb(true) {}
 
       // Synchronization source (stream identifier) to be received.
       uint32_t remote_ssrc;

@@ -74,7 +74,7 @@ int main(int argc, char* argv[])
     ISACStruct*   ISAC_main_inst;
 
     int16_t   stream_len = 0;
-    int16_t   declen;
+    int16_t   declen = 0;
     int16_t   err;
     int16_t   cur_framesmpls;
     int           endfile;
@@ -373,8 +373,10 @@ valid values are 8 and 16.\n", sampFreqKHz);
 				cur_framesmpls += samplesIn10Ms;
 
 				//-------- iSAC encoding ---------
-				stream_len = WebRtcIsac_Encode(ISAC_main_inst, shortdata,
-					(int16_t*)payload);
+                                stream_len = WebRtcIsac_Encode(
+                                        ISAC_main_inst,
+                                        shortdata,
+                                        (uint8_t*)payload);
 
 				if(stream_len < 0)
 				{
